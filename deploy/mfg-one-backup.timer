@@ -1,0 +1,23 @@
+# MFG-ONE daily automatic backup timer
+#
+# 每日 02:30 自动执行 scripts/autobackup.py（保留最近 MFG_BACKUP_KEEP 份 auto-* 备份，
+# 不删手动备份）。每周恢复演练请配套启用 deploy/mfg-one-drill.service 与
+# deploy/mfg-one-drill.timer（见同目录）。
+#
+# 安装：
+#   cp deploy/mfg-one-backup.service deploy/mfg-one-backup.timer ~/.config/systemd/user/
+#   cp deploy/mfg-one-drill.service deploy/mfg-one-drill.timer ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now mfg-one-backup.timer mfg-one-drill.timer
+#   systemctl --user list-timers 'mfg-one*'
+
+[Unit]
+Description=Run MFG-ONE Daily Automatic Backup
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+Unit=mfg-one-backup.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,15 @@
+# MFG-ONE weekly restore drill oneshot service (paired with mfg-one-drill.timer)
+#
+# 在临时目录对最新一份备份执行 PRAGMA integrity_check + db.init_db 迁移 + 核心表行数统计，
+# 不修改现行库数据也不修改备份文件，结果写入 backup_log 供 /admin 展示。
+
+[Unit]
+Description=MFG-ONE Weekly Restore Drill Verification
+After=local-fs.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/path/to/mfg-one
+Environment="MFG_DB_PATH=/path/to/mfg-one/mfg.db"
+Environment="MFG_BACKUP_DIR=/path/to/mfg-one/backups"
+ExecStart=/usr/bin/env python3 /path/to/mfg-one/scripts/restore_drill.py

@@ -1,0 +1,26 @@
+*.db
+*.bak
+__pycache__/
+auth.conf
+doc-files/
+*.db-wal
+*.db-shm
+.preview-*
+logs/*.png
+logs/*.html
+
+# --- Public repo sanitization rules ---
+.env
+.env.*
+logs/
+reports/*.log
+.pytest_cache/
+
+# --- Deep scrub rules ---
+reports/
+
+# --- Final public hygiene rules ---
+AGENT-MEMORY.md
+DELIVERY-*.md
+BRIEF-*.md
+HANDOVER-*.md

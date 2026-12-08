@@ -1,0 +1,24 @@
+# MFG-ONE daily automatic backup oneshot service (paired with mfg-one-backup.timer)
+#
+# 安装方法（user 级 systemd）：
+#   mkdir -p ~/.config/systemd/user
+#   cp deploy/mfg-one-backup.service deploy/mfg-one-backup.timer ~/.config/systemd/user/
+#   # 替换 WorkingDirectory / ExecStart / Environment 中的 /path/to/mfg-one 占位
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now mfg-one-backup.timer
+#   # 手动立即执行一次验证：
+#   systemctl --user start mfg-one-backup.service
+
+[Unit]
+Description=MFG-ONE Daily Automatic SQLite Backup
+After=local-fs.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/path/to/mfg-one
+Environment="MFG_DB_PATH=/path/to/mfg-one/mfg.db"
+Environment="MFG_BACKUP_DIR=/path/to/mfg-one/backups"
+# 可选：配置异地备份目录（如挂载的 NAS / 同步盘），备份后自动做 SHA-256 校验
+# Environment="MFG_OFFSITE_DIR=/path/to/offsite/mfg-one-backups"
+Environment="MFG_BACKUP_KEEP=14"
+ExecStart=/usr/bin/env python3 /path/to/mfg-one/scripts/autobackup.py
